@@ -19,7 +19,7 @@ B: Sure, it's  often the mods, so as I said, they may not be good enough.
 A: But then I need to know: How Are My Mods Really?
 
 
-This is where Lite-HAMMR (How Are My Mods Really) may be helpful to you. This tool crawls through your SWGOH roster and shows you all your characters with their gear, power and how they are / should be modded.
+This is where Lite-HAMMR (How Are My Mods Really) may be helpful to you. This tool crawls through your SWGOH roster and shows you all your characters with their gear, power and how they are / should be modded according to the Meta provided by swgoh.gg for Top 1.00 Kyber Player, Top 100 Guilds and All Players.
 
 Looking for his big brother that also let's you configure your teams like you play them or get consolidated data for your entire guild?
 https://github.com/BerndFranzen/Mod-HAMMR
@@ -70,7 +70,7 @@ And now let's have a closer look on some characters, so you know what actions yo
   - all mods that have a speed secondary attribute have been calibrated to that a total of (5) times speed has been added.
 * Ahsoka Tano
   - has got a full MMScore of 150, but:
-    - the MMScore only matches the (A)ll meta, not the Top-100 guilds
+    - the MMScore only matches the (A)ll meta, not the Top 1.000 Kyber players.
 * Rey
   - only has an MMScore of 80, because:
     - the mod applied on the Receiver slot does currently not follow the Meta and should have either Health or Speed as primary attribute
@@ -94,7 +94,7 @@ MMSCore
 =======
 NOTE: There is no absolute truth in modding, this tool just compares the mods to the current meta. You my find it usefull to mod a character differently for another game mode (JKL for example) or as it takes a different role in the squad that you play it in. This is only a SUGGESTION based on the current Meta!
 
-What is the MMScore? the MMScore is intended to help you to learn from the best. It pulls all data from swgoh.gg' Mod Meta Report and compares the character's mods against this meta list and calculates the score as follows:
+What is the MMScore? the MMScore is intended to help you to learn from the best. It pulls all data from the swgoh.gg Mod Meta Report and compares the character's mods against this meta list and calculates the score as follows:
 - Matching mod set 20 points for 4-mod sets (e.g. Speed) and 10 points for 2-mod sets (e.g. Health) (max. 30)
 - Matching primary attribute 5 points per mod (max. 30)
 - Speed on primary or secondary attribute 5 points per mod (max. 30)
@@ -115,12 +115,6 @@ So there are basically 3 levels to achieve:
 
 NOTE: Mods below 5* and Level 15 are filtered and regarded as not present.
 
-What is the difference between Strict and Relaxed mode?
-- swgoh.gg provides 2 different lists of their Mod Meta Report, one using the Top 100 Guilds' mods and one from all players registerd.
-- In Strict mode, the tool only uses the Top 100's mods and gives you the corresponding score
-- In Relaxed mode, the score is calculated for both lists and the higher score is displayed.
-- If the score from All players is used, this is indicated by the MMScore beinfollowed by "(A)"
-- Relaxed mode has been added to handle the fact that meta sometime "flickers" and shows you a good score one day and a bad store every other day
 
 
 Contact
