@@ -8,9 +8,7 @@
 
 Changes
 
-- Main Meta reference changed from Top-100 Guilds to Kyber
-- MMSCore suffix (T) added for Top-100 Guilds reference
-- Major code cleanup and optimizations
+- 
 
 Bugfixes
 
@@ -68,22 +66,6 @@ $header = @"
 </style>
 
 "@
-
-
-
-function CheckPrerequisites() {
-
-    Clear-Host
-    Write-Host $VersionString -ForegroundColor Green -NoNewline
-    Write-Host "",$PSEdition -ForegroundColor DarkGray  
-    Write-Host 
-
-    # Check if all prerequisites are met
-    
-    $ParseModule = Get-Module PSParseHTML -ListAvailable -ErrorAction SilentlyContinue
-    If ($null -eq $ParseModule) { Install-Module -Name PSParseHTML -AllowClobber -Force }
-
-}
 
 function InvokeWebRequest($URL) {
 
@@ -162,6 +144,15 @@ if ($PSEdition -eq "Core") {
     }
 }
 
+    Clear-Host
+    Write-Host $VersionString -ForegroundColor Green -NoNewline
+    Write-Host "",$PSEdition -ForegroundColor DarkGray  
+    Write-Host 
+
+    # Check if all prerequisites are met
+    
+    $ParseModule = Get-Module PSParseHTML -ListAvailable -ErrorAction SilentlyContinue
+    If ($null -eq $ParseModule) { Install-Module -Name PSParseHTML -AllowClobber -Force }
 
 # Load player data
 
