@@ -52,7 +52,7 @@ This is what the HTML file provides:
 - Power         - The total power of this char
 - Gear          - The Gear-level either G01-G13 or R01-R10 for relic chars
 - Speed         - Speed of the character with the bonus given through mods in brackets
-- MMScore       - The Mod Meta Score indicating the level of modding (see below for further explanations)
+- MMScore       - The Mod Meta Score indicating the level of modding compared to the Meta for Kyber, (T)op 100 Guilds or (A)ll (see below for further explanations)
 - Mod-Sets      - applied (black) or recommended (red) mod-sets for this char
 - Mod-Slots     - if this field is black: Speed of this mod, number of rolls (improvements) on speed, mod-set of this mod, primary attribute of this mod, one or more "+" for any secondary attribute of this mod that matches the primary attribute and one or more "*" for any secondary attribute of this mod that matches on of the mod-sets.
 - Mod-Slots     - the color reflect the rank (E to A) of the mod
