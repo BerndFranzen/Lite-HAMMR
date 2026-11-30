@@ -8,11 +8,13 @@
 
 Changes
 
-- 
+- Main Meta reference changed from Top-100 Guilds to Kyber
+- MMSCore suffix (T) added for Top-100 Guilds reference
+- Major code cleanup and optimizations
 
 Bugfixes
 
--  Update to process changed Mod Meta presentaion on swgoh.gg
+- 
 
 #>
 
@@ -36,13 +38,7 @@ $header = @"
         font-size: 28px;
     }
     
-    h2 {
-        font-family: Arial, Helvetica, sans-serif;
-        color: #000099;
-        font-size: 16px;
-    }
-   
-   table {
+    table {
 		font-size: 12px;
 		border: 0px; 
 		font-family: Arial, Helvetica, sans-serif;
@@ -110,12 +106,46 @@ function InvokeWebRequest($URL) {
     return $Response.Content | ConvertFrom-Json
 }
 
+
+function Write-HtmlOutput($Content,$TargetPath) {
+
+    if ($Content) {
+
+        $Content. `
+            Replace("Transmitter","Transmitter</br>(Square)"). `
+            Replace("Receiver","Receiver</br>(Arrow)"). `
+            Replace("Processor","Processor</br>(Diamond)"). `
+            Replace("Holo-Array","Holo-Array</br>(Triangle)"). `
+            Replace("Data-Bus","Data-Bus</br>(Circle)"). `
+            Replace("Multiplexer","Multiplexer</br>(Cross)"). `
+            Replace("UNDERON","<u>"). `
+            Replace("UNDEROFF","</u>"). `
+            Replace("STRIKEON","<s>"). `
+            Replace("STRIKEOFF","</s>"). `
+            Replace("BOLD","<b>"). `
+            Replace("<td>BGIVORY","<td style='background-color:ivory'>"). `
+            Replace("<td>BGGREEN","<td style='background-color:lightgreen'>"). `
+            Replace("<td>BGVIOLET","<td style='background-color:violet'>"). `
+            Replace("<td>BGGOLD","<td style='background-color:gold'>"). `
+            Replace("<td>BGBLUE","<td style='background-color:skyblue'>"). `
+            Replace("<td>BGRED","<td style='background-color:lightcoral'>"). `
+            Replace("<td>BLUE","<td style='color:blue'>"). `
+            Replace("<td>GOLD","<td style='color:orange'>").`
+            Replace("<td>RED","<td style='color:red'>") |`
+            Out-File $TargetPath -Encoding unicode -ErrorAction SilentlyContinue
+
+    }
+}
+
+
 # Define static data
 
 $ModSetShort = ("","HE","OF","DE","SP","CC","CD","PO","TE")
 $ModSetLong = ("","Health","Offense","Defense","Speed","Critical Chance","Critical Damage","Potency","Tenacity") 
 $SlotNameList = ("","","Transmitter","Receiver","Processor","Holo-Array","Data-Bus","Multiplexer")
-$ModMetaUrlList = ("https://swgoh.gg/stats/mod-meta-report/all/","https://swgoh.gg/stats/mod-meta-report/guilds_100_gp/")
+$ModMetaUrlList = ("https://swgoh.gg/stats/mod-meta-report/all/","https://swgoh.gg/stats/mod-meta-report/","https://swgoh.gg/stats/mod-meta-report/guilds_100_gp/")
+$ModMetaModeList = ("Kyber","Top100","All")
+
 $VersionString = "SWGOH Mod-HAMMR Lite Build 26-37 (c)2026 SuperSix/The REKoning"
 
 if ($PSEdition -eq "Core") { 
@@ -132,9 +162,6 @@ if ($PSEdition -eq "Core") {
     }
 }
 
-CheckPrerequisites
-
-$ModMetaModeList = ("Strict","Relaxed")
 
 # Load player data
 
@@ -154,54 +181,43 @@ ForEach ($ModMetaUrl in $ModMetaUrlList) {
     if ($PSEdition -eq "Core") { 
 
         $RawMetaInfo = Optimize-HTML -Content (Invoke-WebRequest $ModMetaUrl -Headers $RequestHeader -HttpVersion "3.0").Content
-        $RawMetaHelperList = $RawMetaInfo.Split('data-unit-def-tooltip-app=')
-    
 
     } else {    
 
         $Content = (Invoke-WebRequest $ModMetaUrl -Headers $RequestHeader -usebasicparsing).Content
         $RawMetaInfo = Optimize-HTML -Content $Content
 
-        $RawMetaHelperList = $RawMetaInfo.Split([string[]]@('data-unit-def-tooltip-app='),[System.StringSplitOptions]::None)
-
     }
 
-    $RawMetaHelperList = $RawMetaHelperList[1..($RawMetaHelperList.count -1)]
-    $RawMetaHelperHash = @{}
-
-    ForEach ($RawMetaHelperListEntry in $RawMetaHelperList) {
-
-        if ($PSEdition -eq "Core") { 
-
-            $Identifier = ($RawMetaHelperListEntry.Split(' '))[0]
-
-        } else {
-
-            $Identifier = $RawMetaHelperListEntry.Split([string[]]@(' '),[System.StringSplitOptions]::None)[0]
-
-        }
-
-        
-        $RawMetaHelperHash[$Identifier] = $RawMetaHelperListEntry
-    }
+    $RawMetaInfo = $RawMetaInfo. `
+        Replace('<div class="stat-mod-set-def-icon stat-mod-set-def-icon--is-maxed stat-mod-set-def-icon--set-1"','Health / <div class="'). `
+        Replace('<div class="stat-mod-set-def-icon stat-mod-set-def-icon--is-maxed stat-mod-set-def-icon--set-2"','Offense / <div class="'). `
+        Replace('<div class="stat-mod-set-def-icon stat-mod-set-def-icon--is-maxed stat-mod-set-def-icon--set-3"','Defense / <div class="'). `
+        Replace('<div class="stat-mod-set-def-icon stat-mod-set-def-icon--is-maxed stat-mod-set-def-icon--set-4"','Speed / <div class="'). `
+        Replace('<div class="stat-mod-set-def-icon stat-mod-set-def-icon--is-maxed stat-mod-set-def-icon--set-5"','Critical Chance / <div class="'). `
+        Replace('<div class="stat-mod-set-def-icon stat-mod-set-def-icon--is-maxed stat-mod-set-def-icon--set-6"','Critical Damage / <div class="'). `
+        Replace('<div class="stat-mod-set-def-icon stat-mod-set-def-icon--is-maxed stat-mod-set-def-icon--set-7"','Potency / <div class="'). `
+        Replace('<div class="stat-mod-set-def-icon stat-mod-set-def-icon--is-maxed stat-mod-set-def-icon--set-8"','Tenacity / <div class="')
 
     $RawMetaList = (ConvertFrom-HtmlTable -Content $RawMetaInfo) | Where-Object {$_.Receiver -ne ""}
     $RawMetaList | Add-Member -Name "base_id" -MemberType NoteProperty -Value ""
 
-    If ($ModMetaUrl -like "*guilds_100_gp*") { 
+    If ($ModMetaUrl -like "*/all/*") { 
         
-        $RawMetaList | Add-Member -Name "Mode" -MemberType NoteProperty -Value "Strict"
+        $RawMetaList | Add-Member -Name "Mode" -MemberType NoteProperty -Value "All"
         $MetaCharList = @()
                
+    } elseif ($ModMetaUrl -like "*/guilds_100_gp/*") {
+        
+        $RawMetaList | Add-Member -Name "Mode" -MemberType NoteProperty -Value "Top100"
+    
     } else {
         
-        $RawMetaList | Add-Member -Name "Mode" -MemberType NoteProperty -Value "Relaxed"
+        $RawMetaList | Add-Member -Name "Mode" -MemberType NoteProperty -Value "Kyber"
     
     }
 
     ForEach ($RawMetaObject in $RawMetaList) {
-
-        # $SearchTarget = ($UnitsList | Where-Object {$_.name -like $RawMetaObject.Character}).base_id
 
         if ($PSEdition -eq "Desktop") { 
 
@@ -216,20 +232,7 @@ ForEach ($ModMetaUrl in $ModMetaUrlList) {
         if ($Searchtarget) {
 
             $RawMetaObject.base_id = $SearchTarget
-            $SetMetaInfo = $RawMetaHelperHash[$SearchTarget].Substring(0,$RawMetaHelperHash[$SearchTarget].IndexOf("</div></div></div></div></div><dl"))  
-        
-            $SetResults = @()
-
-            $SetResults += ($SetMetaInfo | Select-String "Critical Damage").matches.Value
-            $SetResults += ($SetMetaInfo | Select-String "Speed").matches.Value
-            $SetResults += ($SetMetaInfo | Select-String "Offense").matches.Value
-            $SetResults += ($SetMetaInfo | Select-String "Critical Chance" -AllMatches).matches.Value
-            $SetResults += ($SetMetaInfo | Select-String "Defense" -AllMatches).matches.Value
-            $SetResults += ($SetMetaInfo | Select-String "Health" -AllMatches).matches.Value
-            $SetResults += ($SetMetaInfo | Select-String "Potency" -AllMatches).matches.Value
-            $SetResults += ($SetMetaInfo | Select-String "Tenacity" -AllMatches).matches.Value #>
-            
-            $RawMetaObject.Sets = $SetResults | Where-Object {$_}
+            $RawMetaObject.Sets = $RawMetaObject.Sets.trim(" / ").Split([string[]]@(' / '),[System.StringSplitOptions]::None) | Where-Object {$_} | Sort-Object # $SetResults | Where-Object {$_}
             $RawMetaObject.Receiver = $RawMetaObject.Receiver.Split([string[]]@(' / '),[System.StringSplitOptions]::None) | Where-Object {$_} | Sort-Object
             $RawMetaObject.Multiplexer = $RawMetaObject.Multiplexer.Split([string[]]@(' / '),[System.StringSplitOptions]::None) | Where-Object {$_} | Sort-Object
             $RawMetaObject."Holo-Array" = $RawMetaObject."Holo-Array".Split([string[]]@(' / '),[System.StringSplitOptions]::None) | Where-Object {$_} | Sort-Object
@@ -240,8 +243,7 @@ ForEach ($ModMetaUrl in $ModMetaUrlList) {
 
             $MetaCharList += $RawMetaObject.base_id
 
-        }
-        
+        }        
     }
 }
 
@@ -308,7 +310,7 @@ ForEach ($Char in $ModRosterInfo) {
 
     ForEach($ModMetaMode in $ModMetaModeList) {
 
-        if ($ModMetaMode -eq "Strict" -or $FinalMMScore -lt 100) {
+        if ($FinalMMScore -lt 100) {
 
             $MMScore = 0
             $RequiredMods = $MetaHash[$Char.base_id][$ModMetaMode]
@@ -318,8 +320,6 @@ ForEach ($Char in $ModRosterInfo) {
                 $RequiredModSets = $RequiredMods.Sets
 
                 $ModTeam."Mod-Sets" = $RequiredModSets -join " / "
-
-
                 
                 if (($RequiredModSets -contains "Offense" -and $EquippedModsets -contains 2) -or ($RequiredModSets -contains "Speed" -and $EquippedModsets -contains 4) -or ($RequiredModSets -contains "Critical Damage" -and $EquippedModsets -contains 6)) {$MMScore += 20}
 
@@ -410,33 +410,32 @@ ForEach ($Char in $ModRosterInfo) {
 
                 $ModTeam.MMScore = $MMScore
 
-                if ($ModMetaMode -like "Strict") { 
+                if ($ModMetaMode -like "Kyber") { 
                     
                     $FinalModTeam = ($ModTeam).psobject.copy()
                     $FinalMMScore = $MMScore
 
-                } elseif ($ModMetaMode -like "Relaxed" -and $ModTeam.MMScore -gt $FinalModTeam.MMScore) {
+                } elseif ($ModMetaMode -like "Top100" -and $MMScore -gt $FinalMMScore ) {
 
-                    $ModTeam.MMScore = [string]$ModTeam.MMScore + " (A)"
+                    $ModTeam.MMScore = [string]$ModTeam.MMScore + " (T)"
                     $FinalModTeam = ($ModTeam).psobject.copy()
                     $FinalMMScore = $MMScore                    
                     
-                } 
+                } elseif ($ModMetaMode -like "All" -and $MMScore -gt $FinalMMScore ) { 
+                    $ModTeam.MMScore = [string]$ModTeam.MMScore + " (A)"
+                    $FinalModTeam = ($ModTeam).psobject.copy()
+                    $FinalMMScore = $MMScore
+                }
             }
-        
         }
-
     }
-
     
     if ($FinalMMscore -ge 130) {$FinalModTeam.MMScore = "BOLD" + $FinalModTeam.MMScore}
 
     $ModRoster = $ModRoster + $FinalModTeam
 
-
 } # ForEach
 
 $ModRoster = $ModRoster | Sort-Object @{Expression="Power"; Descending=$true},@{Expression="Name"; Descending=$false}
 
-($ModRoster | ConvertTo-Html -PreContent ("<H1> <Center>" + $Rosterinfo.data.name + "</H1>") -Head $header ).Replace("<td>BGIVORY","<td style='background-color:ivory'>").Replace("<td>BGGREEN","<td style='background-color:lightgreen'>").Replace("<td>BGVIOLET","<td style='background-color:violet'>").Replace("<td>BGGOLD","<td style='background-color:GOLD'>").Replace("<td>BGBLUE","<td style='background-color:skyblue'>").Replace("<td>RED","<td style='color:red'>").Replace("BOLD","<b>").Replace("Transmitter","Transmitter</br>(Square)").Replace("Receiver","Receiver</br>(Arrow)").Replace("Processor","Processor</br>(Diamond)").Replace("Holo-Array","Holo-Array</br>(Triangle)").Replace("Data-Bus","Data-Bus</br>(Circle)").Replace("Multiplexer","Multiplexer</br>(Cross)") | Out-File ($RosterInfo.data.Name + ".htm" ) -Encoding unicode -ErrorAction SilentlyContinue
-
+Write-HtmlOutput -content ($ModRoster | ConvertTo-Html -PreContent ("<H1> <Center>" + $Rosterinfo.data.name + "</H1>") -Head $header ) -TargetPath  ($RosterInfo.data.Name + ".htm" )
