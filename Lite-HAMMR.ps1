@@ -1,6 +1,6 @@
 <#
 
-    SWGOH Mod-HAMMR Lite Build 26-37 (c)2026 SuperSix/The REKoning
+    SWGOH Mod-HAMMR Lite Build 26-49 (c)2026 SuperSix/The REKoning
 
 #>
 
@@ -146,7 +146,7 @@ $SlotNameList = ("","","Transmitter","Receiver","Processor","Holo-Array","Data-B
 $ModMetaUrlList = ("https://swgoh.gg/stats/mod-meta-report/all/","https://swgoh.gg/stats/mod-meta-report/","https://swgoh.gg/stats/mod-meta-report/guilds_100_gp/")
 $ModMetaModeList = ("Kyber","Top100","All")
 
-$VersionString = "SWGOH Mod-HAMMR Lite Build 26-37 (c)2026 SuperSix/The REKoning"
+$VersionString = "SWGOH Mod-HAMMR Lite Build 26-49 (c)2026 SuperSix/The REKoning"
 
 if ($PSEdition -eq "Core") { 
 
